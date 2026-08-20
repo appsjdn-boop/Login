@@ -3,66 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Form Bag Animation</title>
+
+    <title>Document Sample Generator</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="login-container">
+<div class="app">
 
-        <!-- Animated Bag -->
-        <div class="bag-area">
-            <div class="person">👩</div>
+    <header>
+        <h1>Document Sample Generator</h1>
+        <p>Create printable PAN / Aadhaar-style DEMO cards</p>
+    </header>
 
-            <div class="bag">
-                <div class="bag-handle"></div>
-                <div class="bag-body">
-                    <span>💼</span>
+    <main>
+
+        <!-- FORM -->
+
+        <section class="panel">
+
+            <h2>Enter Details</h2>
+
+            <label>Document Type</label>
+
+            <select id="documentType">
+                <option value="pan">PAN SAMPLE</option>
+                <option value="aadhaar">AADHAAR SAMPLE</option>
+            </select>
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter name"
+            >
+
+            <label>Date of Birth</label>
+            <input
+                type="date"
+                id="dob"
+            >
+
+            <label>Demo ID Number</label>
+            <input
+                type="text"
+                id="idNumber"
+                placeholder="DEMO-1234-5678"
+            >
+
+            <label>Photo</label>
+            <input
+                type="file"
+                id="photo"
+                accept="image/*"
+            >
+
+            <button id="generateBtn">
+                Generate Preview
+            </button>
+
+            <button
+                id="printBtn"
+                class="secondary"
+            >
+                Print / Save PDF
+            </button>
+
+        </section>
+
+
+        <!-- PREVIEW -->
+
+        <section class="preview-area">
+
+            <h2>Preview</h2>
+
+            <div id="card" class="sample-card">
+
+                <div class="watermark">
+                    SAMPLE
                 </div>
+
+                <div class="warning">
+                    NOT A VALID GOVERNMENT ID
+                </div>
+
+                <div class="card-header">
+
+                    <div class="emblem">
+                        DEMO
+                    </div>
+
+                    <div>
+                        <h3 id="cardTitle">
+                            INCOME TAX DEPARTMENT
+                        </h3>
+
+                        <span id="cardSubtitle">
+                            SAMPLE PAN CARD
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <div class="photo-box">
+                        <img
+                            id="previewPhoto"
+                            src=""
+                            alt="Photo"
+                        >
+                    </div>
+
+                    <div class="details">
+
+                        <div>
+                            <span>Name</span>
+                            <strong id="previewName">
+                                YOUR NAME
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Date of Birth</span>
+                            <strong id="previewDob">
+                                DD/MM/YYYY
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Demo Number</span>
+                            <strong id="previewId">
+                                DEMO-0000-0000
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <strong id="footerText">
+                        PAN SAMPLE
+                    </strong>
+
+                    <span>
+                        FOR DESIGN / TESTING ONLY
+                    </span>
+
+                </div>
+
             </div>
-        </div>
 
-        <!-- Login Form -->
-        <div class="login-box">
+        </section>
 
-            <h1>Welcome Back</h1>
-            <p>Login to your account</p>
+    </main>
 
-            <form>
+</div>
 
-                <div class="input-group">
-                    <input type="email" id="email" required>
-                    <label for="email">Email Address</label>
-                </div>
-
-                <div class="input-group">
-                    <input type="password" id="password" required>
-                    <label for="password">Password</label>
-                </div>
-
-                <div class="options">
-                    <label>
-                        <input type="checkbox">
-                        Remember me
-                    </label>
-
-                    <a href="#">Forgot Password?</a>
-                </div>
-
-                <button type="submit">Login</button>
-
-            </form>
-
-            <div class="signup">
-                Don't have an account?
-                <a href="#">Create Account</a>
-            </div>
-
-        </div>
-
-    </div>
+<script src="script.js"></script>
 
 </body>
-                      </html>
+                </html>
