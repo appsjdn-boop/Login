@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Main Container */
+.login-container {
+    width: 100%;
+    max-width: 950px;
+    min-height: 600px;
+    background: #ffffff;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    display: flex;
+    overflow: hidden;
+}
+
+/* =========================
+   BAG ANIMATION AREA
+========================= */
+
+.bag-area {
+    width: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 100px;
+    overflow: hidden;
+}
+
+/* Ground */
+.bag-area::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Person */
+.person {
+    position: absolute;
+    left: 25%;
+    bottom: 95px;
+    font-size: 85px;
+    animation: personMove 3s ease-in-out infinite;
+    z-index: 2;
+}
+
+/* Bag */
+.bag {
+    position: absolute;
+    bottom: 90px;
+    right: 24%;
+    width: 70px;
+    height: 80px;
+    animation: bagMove 3s ease-in-out infinite;
+    z-index: 3;
+}
+
+/* Bag Handle */
+.bag-handle {
+    position: absolute;
+    width: 35px;
+    height: 25px;
+    border: 6px solid #4b2e20;
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    top: -20px;
+    left: 17px;
+}
+
+/* Bag Body */
+.bag-body {
+    width: 70px;
+    height: 65px;
+    background: linear-gradient(
+        135deg,
+        #795548,
+        #3e2723
+    );
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+}
+
+.bag-body span {
+    font-size: 25px;
+}
+
+/* =========================
+   LOGIN BOX
+========================= */
+
+.login-box {
+    width: 50%;
+    padding: 70px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-box h1 {
+    font-size: 36px;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.login-box > p {
+    color: #888;
+    margin-bottom: 40px;
+}
+
+/* Input */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 55px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 0 18px;
+    font-size: 16px;
+    outline: none;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.input-group label {
+    position: absolute;
+    left: 18px;
+    top: 17px;
+    color: #999;
+    background: white;
+    padding: 0 5px;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #667eea;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label {
+    top: -9px;
+    font-size: 13px;
+    color: #667eea;
+}
+
+/* Options */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.options label {
+    color: #666;
+}
+
+.options input {
+    margin-right: 5px;
+}
+
+.options a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+/* Button */
+button {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.35);
+}
+
+/* Signup */
+.signup {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+    font-size: 14px;
+}
+
+.signup a {
+    color: #667eea;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes bagMove {
+
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(-45px) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateX(-90px) rotate(5deg);
+    }
+
+    75% {
+        transform: translateX(-45px) rotate(-5deg);
+    }
+
+    100% {
+        transform: translateX(0) rotate(0deg);
+    }
+}
+
+@keyframes personMove {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(35px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .login-container {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .bag-area {
+        width: 100%;
+        height: 280px;
+        min-height: 280px;
+    }
+
+    .login-box {
+        width: 100%;
+        padding: 40px 25px;
+    }
+
+    .login-box h1 {
+        font-size: 30px;
+    }
+
+    .person {
+        left: 30%;
+        bottom: 70px;
+        font-size: 65px;
+    }
+
+    .bag {
+        right: 28%;
+        bottom: 65px;
+        transform: scale(0.8);
+    }
+
+    .bag-area::after {
+        bottom: 55px;
+    }
+}
